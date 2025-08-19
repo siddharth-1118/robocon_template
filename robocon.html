@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robocon X - Future Robotics Championship</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap');
+        
+        :root {
+            --primary: #4F46E5;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+            --dark: #1F2937;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #0F172A;
+            color: #E2E8F0;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #1E40AF 0%, #0F172A 100%);
+        }
+        
+        .robot-part {
+            position: absolute;
+            filter: drop-shadow(0 0 10px rgba(79, 70, 229, 0.5));
+            opacity: 0.15;
+            z-index: 0;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+            border: 1px solid #334155;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.2);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .glow {
+            box-shadow: 0 0 15px rgba(79, 70, 229, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating robot parts decoration -->
+    <div class="robot-part -top-20 -left-20 w-40 h-40" style="transform: rotate(15deg);">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/64efcec8-a08d-4f3e-9ff3-05e37fcd120e.png" alt="Futuristic robotic arm component with blue LED lights and hydraulic pistons" />
+    </div>
+    <div class="robot-part top-1/3 -right-20 w-32 h-32" style="transform: rotate(-30deg);">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ad55c5cc-a853-4f53-acdd-7e171c9a0d57.png" alt="Robotic gripper hand with articulated fingers and silver metallic finish" />
+    </div>
+    <div class="robot-part bottom-20 right-1/4 w-28 h-28">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6e2a4abb-6216-48aa-8824-e962b10a14c8.png" alt="Circuit board with glowing blue connections and microprocessors" />
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black bg-opacity-90 backdrop-blur-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white flex items-center">
+                <span class="text-3xl mr-2">🤖</span>
+                <span class="font-orbitron bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-600">ROBOCON X</span>
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="text-gray-300 hover:text-white transition">About</a>
+                <a href="#challenge" class="text-gray-300 hover:text-white transition">Challenge</a>
+                <a href="#timeline" class="text-gray-300 hover:text-white transition">Timeline</a>
+                <a href="#teams" class="text-gray-300 hover:text-white transition">Teams</a>
+                <a href="#register" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 rounded-md transition">Register</a>
+            </div>
+            <button class="md:hidden text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="container mx-auto px-6 py-20 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-16 lg:mb-0">
+                    <div class="max-w-md">
+                        <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-500">ROBOCON 2024</span>
+                            <br>The Ultimate Robotics Challenge
+                        </h1>
+                        <p class="text-lg text-gray-300 mb-8">
+                            Join the most advanced robotics competition where engineering meets innovation. 
+                            Design, build, and compete with the world's brightest minds.
+                        </p>
+                        <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                            <a href="#register" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 rounded-md text-white font-bold text-center transition">
+                                Register Now
+                            </a>
+                            <a href="#challenge" class="px-8 py-3 border border-gray-600 hover:border-indigo-400 rounded-md text-white font-bold text-center transition">
+                                Learn More
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 flex justify-center relative floating">
+                    <div class="relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b3bdc61d-ec4f-4f17-b878-0b6b155e5d10.png" alt="Competition robot in action completing a complex obstacle course with precision movements" class="rounded-xl glow max-w-full h-auto" />
+                        <div class="absolute -bottom-5 -right-5 bg-indigo-800 w-24 h-24 rounded-full flex items-center justify-center text-white font-bold">
+                            <div class="text-center">
+                                <div class="text-sm">Days Left</div>
+                                <div class="text-2xl">42</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-slate-900 relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 font-orbitron">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-500">ABOUT THE COMPETITION</span>
+                </h2>
+                <div class="w-20 h-1 bg-indigo-500 mx-auto"></div>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/41662e6e-b0f6-40c6-8fd8-8201f33d158f.png" alt="Vibrant robotics competition arena with teams cheering, spotlights, and competing robots" class="rounded-xl w-full h-auto" />
+                </div>
+                <div class="lg:w-1/2">
+                    <h3 class="text-2xl font-bold mb-6 font-orbitron">Engineering the Future</h3>
+                    <p class="text-gray-300 mb-6">
+                        Robocon is an annual international robotics competition that challenges university students to design and build robots that can complete specific tasks against competitors.
+                    </p>
+                    <p class="text-gray-300 mb-6">
+                        This year's theme, "Precision Engineering for Sustainable Solutions," focuses on creating robotic systems that can operate efficiently with minimal environmental impact while completing complex tasks.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mt-8">
+                        <div class="p-5 bg-slate-800 rounded-lg card-hover">
+                            <div class="text-indigo-400 text-2xl mb-3">30+</div>
+                            <div class="font-bold mb-2">Countries</div>
+                            <p class="text-sm text-gray-400">Participating this year</p>
+                        </div>
+                        <div class="p-5 bg-slate-800 rounded-lg card-hover">
+                            <div class="text-indigo-400 text-2xl mb-3">200+</div>
+                            <div class="font-bold mb-2">Teams</div>
+                            <p class="text-sm text-gray-400">Expected to compete</p>
+                        </div>
+                        <div class="p-5 bg-slate-800 rounded-lg card-hover">
+                            <div class="text-indigo-400 text-2xl mb-3">$100K</div>
+                            <div class="font-bold mb-2">Prize Pool</div>
+                            <p class="text-sm text-gray-400">In awards</p>
+                        </div>
+                        <div class="p-5 bg-slate-800 rounded-lg card-hover">
+                            <div class="text-indigo-400 text-2xl mb-3">12</div>
+                            <div class="font-bold mb-2">Judges</div>
+                            <p class="text-sm text-gray-400">Industry experts</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Challenge Section -->
+    <section id="challenge" class="py-20 bg-gradient-to-b from-slate-900 to-slate-800 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 font-orbitron">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-500">THE CHALLENGE</span>
+                </h2>
+                <div class="w-20 h-1 bg-orange-500 mx-auto"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto text-center mb-16">
+                <h3 class="text-2xl font-bold mb-6">Precision Rescue Mission</h3>
+                <p class="text-gray-300">
+                    This year's challenge requires teams to build autonomous robots that can navigate through a simulated disaster zone, identify survivors using computer vision, 
+                    and deliver emergency supplies with precision, all while avoiding obstacles and conserving energy.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-slate-800 p-6 rounded-xl card-hover">
+                    <div class="text-orange-400 text-4xl mb-4">1</div>
+                    <h4 class="font-bold text-xl mb-3">Autonomous Navigation</h4>
+                    <p class="text-gray-400">
+                        Robots must navigate a dynamic obstacle course using sensors and AI without human intervention.
+                    </p>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-xl card-hover">
+                    <div class="text-orange-400 text-4xl mb-4">2</div>
+                    <h4 class="font-bold text-xl mb-3">Object Recognition</h4>
+                    <p class="text-gray-400">
+                        Identify and classify different types of objects while distinguishing between obstacles and targets.
+                    </p>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-xl card-hover">
+                    <div class="text-orange-400 text-4xl mb-4">3</div>
+                    <h4 class="font-bold text-xl mb-3">Energy Efficiency</h4>
+                    <p class="text-gray-400">
+                        Complete the mission with minimal energy consumption using smart power management techniques.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="mt-16 grid md:grid-cols-2 gap-8">
+                <div class="bg-slate-800 p-6 rounded-xl card-hover">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/815f54f6-fca0-4701-8bfb-503c84beb72c.png" alt="3D rendering of the competition field with obstacles, navigation markers, and target zones" class="w-full h-auto rounded-lg mb-4" />
+                    <h4 class="font-bold text-xl mb-3">Competition Field</h4>
+                    <p class="text-gray-400">
+                        The 8m x 12m arena features variable terrain, moving obstacles, and multiple target zones of varying difficulty levels.
+                    </p>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-xl card-hover">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bc0f5ef2-3e26-4987-acfd-1e8f946ac7f7.png" alt="Technical specifications sheet showing robot dimensions, weight limits, and sensor requirements" class="w-full h-auto rounded-lg mb-4" />
+                    <h4 class="font-bold text-xl mb-3">Robot Specifications</h4>
+                    <p class="text-gray-400">
+                        Maximum dimensions: 1.2m x 1.2m x 1.5m. Weight limit: 50kg. Power: Onboard battery only (max 48V).
+                        All robots must include emergency stop functionality.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Timeline Section -->
+    <section id="timeline" class="py-20 bg-slate-900 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 font-orbitron">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-teal-500">TIMELINE</span>
+                </h2>
+                <div class="w-20 h-1 bg-teal-500 mx-auto"></div>
+            </div>
+            
+            <div class="relative">
+                <!-- Timeline line -->
+                <div class="hidden md:block absolute left-1/2 top-0 w-1 h-full bg-gradient-to-b from-green-400 to-teal-500"></div>
+                
+                <!-- Timeline items -->
+                <div class="space-y-8 md:space-y-16">
+                    <!-- Item 1 -->
+                    <div class="flex flex-col md:flex-row items-center w-full">
+                        <div class="md:w-1/2 md:pr-16 mb-6 md:mb-0 text-right">
+                            <div class="bg-slate-800 p-6 rounded-xl card-hover">
+                                <h3 class="font-bold text-xl mb-2">Registrations Open</h3>
+                                <div class="text-teal-400 mb-2">March 1, 2024</div>
+                                <p class="text-gray-400">Team registration begins with initial technical specifications submission.</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex md:w-1/2 justify-center">
+                            <div class="w-8 h-8 bg-teal-500 rounded-full flex items-center justify-center z-10">
+                                <div class="w-4 h-4 bg-slate-900 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="md:w-1/2 md:pl-16 md:text-left md:hidden">
+                            <div class="w-8 h-8 bg-teal-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <div class="w-4 h-4 bg-slate-900 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 2 -->
+                    <div class="flex flex-col md:flex-row items-center w-full">
+                        <div class="md:w-1/2 md:pr-16 order-1 md:order-none md:text-left">
+                            <div class="bg-slate-800 p-6 rounded-xl card-hover">
+                                <h3 class="font-bold text-xl mb-2">Design Review</h3>
+                                <div class="text-teal-400 mb-2">May 15, 2024</div>
+                                <p class="text-gray-400">Teams submit detailed technical documentation for preliminary review.</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex md:w-1/2 justify-center">
+                            <div class="w-8 h-8 bg-teal-500 rounded-full flex items-center justify-center z-10">
+                                <div class="w-4 h-4 bg-slate-900 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="md:w-1/2 md:pl-16 order-0 md:order-none mb-6 md:mb-0 md:hidden">
+                            <div class="w-8 h-8 bg-teal-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <div class="w-4 h-4 bg-slate-900 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 3 -->
+                    <div class="flex flex-col md:flex-row items-center w-full">
+                        <div class="md:w-1/2 md:pr-16 mb-6 md:mb-0 text-right">
+                            <div class="bg-slate-800 p-6 rounded-xl card-hover">
+                                <h3 class="font-bold text-xl mb-2">Regional Qualifiers</h3>
+                                <div class="text-teal-400 mb-2">July 10-25, 2024</div>
+                                <p class="text-gray-400">Four regional competitions held worldwide to determine finalists.</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex md:w-1/2 justify-center">
+                            <div class="w-8 h-8 bg-teal-500 rounded-full flex items-center justify-center z-10">
+                                <div class="w-4 h-4 bg-slate-900 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="md:w-1/2 md:pl-16 md:text-left md:hidden">
+                            <div class="w-8 h-8 bg-teal-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <div class="w-4 h-4 bg-slate-900 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 4 -->
+                    <div class="flex flex-col md:flex-row items-center w-full">
+                        <div class="md:w-1/2 md:pr-16 order-1 md:order-none md:text-left">
+                            <div class="bg-slate-800 p-6 rounded-xl card-hover">
+                                <h3 class="font-bold text-xl mb-2">Final Championship</h3>
+                                <div class="text-teal-400 mb-2">September 5-7, 2024</div>
+                                <p class="text-gray-400">The top 24 teams compete in the three-day final championship event.</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex md:w-1/2 justify-center">
+                            <div class="w-8 h-8 bg-teal-500 rounded-full flex items-center justify-center z-10">
+                                <div class="w-4 h-4 bg-slate-900 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="md:w-1/2 md:pl-16 order-0 md:order-none mb-6 md:mb-0 md:hidden">
+                            <div class="w-8 h-8 bg-teal-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <div class="w-4 h-4 bg-slate-900 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Register Section -->
+    <section id="register" class="py-20 bg-gradient-to-r from-indigo-900 to-purple-900 relative">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 font-orbitron">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-300">REGISTER YOUR TEAM</span>
+                    </h2>
+                    <div class="w-20 h-1 bg-white mx-auto"></div>
+                </div>
+                
+                <div class="bg-black bg-opacity-30 backdrop-blur-sm rounded-xl p-8 md:p-12">
+                    <form class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="team-name" class="block text-sm font-medium text-gray-300 mb-2">Team Name</label>
+                                <input type="text" id="team-name" class="w-full px-4 py-3 bg-slate-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition" placeholder="Enter your team name">
+                            </div>
+                            <div>
+                                <label for="university" class="block text-sm font-medium text-gray-300 mb-2">University/Institution</label>
+                                <input type="text" id="university" class="w-full px-4 py-3 bg-slate-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition" placeholder="Your university name">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="members" class="block text-sm font-medium text-gray-300 mb-2">Team Members (4 max)</label>
+                            <textarea id="members" rows="2" class="w-full px-4 py-3 bg-slate-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition" placeholder="List all team members (Name, Email, Role)"></textarea>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="country" class="block text-sm font-medium text-gray-300 mb-2">Country</label>
+                                <select id="country" class="w-full px-4 py-3 bg-slate-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                                    <option value="">Select your country</option>
+                                    <option value="USA">United States</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="JP">Japan</option>
+                                    <option value="DE">Germany</option>
+                                    <!-- More countries would be added here -->
+                                </select>
+                            </div>
+                            <div>
+                                <label for="category" class="block text-sm font-medium text-gray-300 mb-2">Competition Category</label>
+                                <select id="category" class="w-full px-4 py-3 bg-slate-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                                    <option value="">Select category</option>
+                                    <option value="standard">Standard Class</option>
+                                    <option value="advanced">Advanced Class</option>
+                                    <option value="wildcard">Wild Card (Experimental)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="flex items-start">
+                                <input type="checkbox" class="mt-1 h-4 w-4 bg-slate-800 border-gray-700 rounded focus:ring-indigo-500" checked>
+                                <span class="ml-3 text-sm text-gray-300">
+                                    I agree to the competition <a href="#" class="text-indigo-400 hover:underline">terms and conditions</a> and confirm all information is accurate.
+                                </span>
+                            </label>
+                        </div>
+                        
+                        <div class="pt-4">
+                            <button type="submit" class="w-full px-6 py-4 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 rounded-lg text-lg font-bold transition shadow-lg">
+                                Submit Registration
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
